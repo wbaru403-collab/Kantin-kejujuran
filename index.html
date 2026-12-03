@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kantin Kejujuran SMAS — Self-Service POS & Pembukuan</title>
+
+  <!-- Logo Ikon Tab Browser & Layar Utama Tablet -->
+  <link rel="icon" type="image/png" href="logo-kantin.png" />
+  <link rel="shortcut icon" href="logo-kantin.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo-kantin.png" />
+
+  <!-- Mode Layar Penuh Seperti Aplikasi di Tablet -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kantin Kejujuran SMAS" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#059669" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,8 +50,8 @@
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
-          KJ
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm overflow-hidden">
+          <img src="logo-kantin.png" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerText='KJ';" />
         </div>
         <div>
           <h1 id="headerStoreName" class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">
@@ -645,7 +658,7 @@
       ],
       transactions: [],
       expenses: [],
-      consignmentPayments: {} // key: consignorName, value: total paid amount
+      consignmentPayments: {}
     };
 
     let appState = loadState();
@@ -1092,7 +1105,6 @@
     function buildConsignmentSummary() {
       const map = {};
 
-      // Seed with registered products so remaining stock & consignor name are always visible
       appState.products.forEach(p => {
         const name = (p.consignor || 'Anggota Umum').trim();
         if (!map[name]) {
@@ -1110,7 +1122,6 @@
         map[name].remainingStock += Number(p.stock || 0);
       });
 
-      // Aggregate valid sales by consignor
       appState.transactions.filter(t => t.status !== 'Dibatalkan').forEach(tx => {
         tx.items.forEach(item => {
           const prod = appState.products.find(p => p.id === item.productId);
@@ -1553,7 +1564,6 @@
       const totalCogs = validTx.reduce((s, t) => s + (t.totalCost || 0), 0);
       const grossProfit = totalRevenue - totalCogs;
       const totalExpense = appState.expenses.reduce((s, e) => s + e.amount, 0);
-      const netProfit = grossProfit - totalExpense;
       const cashBalance = totalRevenue - totalExpense;
       const consignments = buildConsignmentSummary();
       const unpaidConsignmentTotal = consignments.reduce((s, c) => s + c.unpaidAmount, 0);
@@ -1578,7 +1588,6 @@
         ws['!cols'] = colWidths;
       }
 
-      // SHEET 1: Ringkasan Keuangan
       const summaryData = [
         ['LAPORAN PEMBUKUAN & KEUANGAN KONSINYASI'],
         ['Nama Unit Usaha', storeName],
@@ -1596,7 +1605,6 @@
       applySheetFormatting(wsSummary, [1]);
       XLSX.utils.book_append_sheet(wb, wsSummary, 'Ringkasan Keuangan');
 
-      // SHEET 2: Rekap Penitipan
       const consignmentSheetData = [
         ['REKAP PENITIPAN ANGGOTA & BARANG LAKU — ' + storeName.toUpperCase()],
         ['Dicetak pada: ' + printedAt],
@@ -1611,7 +1619,6 @@
       applySheetFormatting(wsConsignment, [5, 6, 7]);
       XLSX.utils.book_append_sheet(wb, wsConsignment, 'Rekap Penitipan');
 
-      // SHEET 3: Buku Kas Umum
       const ledgerRows = buildCombinedLedger();
       const ledgerSheetData = [
         ['BUKU KAS UMUM — ' + storeName.toUpperCase()],
@@ -1627,7 +1634,6 @@
       applySheetFormatting(wsLedger, [5, 6, 7]);
       XLSX.utils.book_append_sheet(wb, wsLedger, 'Buku Kas Umum');
 
-      // SHEET 4: Detail Penjualan
       const salesSheetData = [
         ['LAPORAN DETAIL PENJUALAN — ' + storeName.toUpperCase()],
         ['Dicetak pada: ' + printedAt],
@@ -1655,7 +1661,6 @@
       applySheetFormatting(wsSales, [5, 6, 7]);
       XLSX.utils.book_append_sheet(wb, wsSales, 'Detail Penjualan');
 
-      // SHEET 5: Laporan Pengeluaran
       const expenseSheetData = [
         ['LAPORAN PENGELUARAN — ' + storeName.toUpperCase()],
         ['Dicetak pada: ' + printedAt],
@@ -1670,7 +1675,6 @@
       applySheetFormatting(wsExpenses, [5]);
       XLSX.utils.book_append_sheet(wb, wsExpenses, 'Laporan Pengeluaran');
 
-      // SHEET 6: Laporan Stok Barang
       const stockSheetData = [
         ['LAPORAN PERSEDIAAN STOK TITIPAN — ' + storeName.toUpperCase()],
         ['Dicetak pada: ' + printedAt],
