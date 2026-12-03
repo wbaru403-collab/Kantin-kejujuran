@@ -16,13 +16,11 @@
     input, textarea, select {
       user-select: text;
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Camera Guide Frame */
     .camera-guide {
       box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.45);
     }
@@ -46,7 +44,7 @@
           <h1 id="headerStoreName" class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">
             Kantin Kejujuran SMAS
           </h1>
-          <p class="text-xs text-slate-500 hidden sm:block">Self-Service POS & Pembukuan Mandiri</p>
+          <p class="text-xs text-slate-500 hidden sm:block">Self-Service POS & Pembukuan Konsinyasi</p>
         </div>
       </div>
 
@@ -67,7 +65,6 @@
   <main id="cashierView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
     <!-- Left: Catalog -->
     <section class="lg:col-span-8 flex flex-col gap-4">
-      <!-- Banner Kejujuran -->
       <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-1">
@@ -138,7 +135,7 @@
       <div>
         <div class="flex items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Administrator</span>
-          <span class="text-xs text-slate-400">Panel Kontrol & Pembukuan</span>
+          <span class="text-xs text-slate-400">Panel Kontrol, Penitipan Anggota & Pembukuan</span>
         </div>
         <h2 id="adminTitleStore" class="text-xl font-extrabold text-slate-900 mt-1">Dashboard Kantin Kejujuran SMAS</h2>
       </div>
@@ -159,12 +156,12 @@
       <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
         <p class="text-xs font-semibold text-slate-500">Total Pemasukan (Omzet)</p>
         <p id="kpiRevenue" class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-1">Rp 0</p>
-        <p id="kpiTxCount" class="text-[11px] text-slate-400 mt-1">0 transaksi berhasil</p>
+        <p id="kpiTxCount" class="text-[11px] text-slate-400 mt-1">0 transaksi valid</p>
       </div>
       <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
         <p class="text-xs font-semibold text-slate-500">Total Pengeluaran</p>
         <p id="kpiExpense" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1">Rp 0</p>
-        <p id="kpiExpCount" class="text-[11px] text-slate-400 mt-1">0 catatan biaya</p>
+        <p id="kpiExpCount" class="text-[11px] text-slate-400 mt-1">0 catatan pengeluaran</p>
       </div>
       <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
         <p class="text-xs font-semibold text-slate-500">Saldo Kas Bersih</p>
@@ -172,9 +169,9 @@
         <p class="text-[11px] text-slate-400 mt-1">Pemasukan - Pengeluaran</p>
       </div>
       <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-        <p class="text-xs font-semibold text-slate-500">Valuasi Aset Stok</p>
-        <p id="kpiStockValue" class="text-lg sm:text-xl font-extrabold text-indigo-600 mt-1">Rp 0</p>
-        <p id="kpiStockUnits" class="text-[11px] text-slate-400 mt-1">0 unit tersedia</p>
+        <p class="text-xs font-semibold text-slate-500">Hutang Titipan Belum Dibayar</p>
+        <p id="kpiUnpaidConsignment" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1">Rp 0</p>
+        <p id="kpiConsignmentUnits" class="text-[11px] text-slate-400 mt-1">Dari barang laku terjual</p>
       </div>
     </div>
 
@@ -187,6 +184,10 @@
       <button onclick="switchAdminTab('products')" id="tabBtn-products"
         class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 whitespace-nowrap">
         📦 Produk & Stok
+      </button>
+      <button onclick="switchAdminTab('consignment')" id="tabBtn-consignment"
+        class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 whitespace-nowrap">
+        🤝 Rekap Penitipan Anggota
       </button>
       <button onclick="switchAdminTab('expenses')" id="tabBtn-expenses"
         class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 whitespace-nowrap">
@@ -204,11 +205,9 @@
 
     <!-- TAB 1: AUDIT BUKTI TRANSFER -->
     <section id="adminTab-audit" class="admin-tab-panel bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h3 class="font-extrabold text-base text-slate-900">Audit Bukti Transfer QRIS</h3>
-          <p class="text-xs text-slate-500">Klik foto bukti pembayaran untuk memperbesar dan mencocokkan dengan mutasi rekening.</p>
-        </div>
+      <div>
+        <h3 class="font-extrabold text-base text-slate-900">Audit Bukti Transfer QRIS</h3>
+        <p class="text-xs text-slate-500">Klik foto bukti pembayaran untuk memperbesar dan mencocokkan dengan mutasi rekening.</p>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -230,7 +229,7 @@
     <!-- TAB 2: PRODUK & STOK -->
     <section id="adminTab-products" class="admin-tab-panel hidden space-y-5">
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-        <h3 id="productFormTitle" class="font-extrabold text-base text-slate-900 mb-4">➕ Tambah Produk Baru</h3>
+        <h3 id="productFormTitle" class="font-extrabold text-base text-slate-900 mb-4">➕ Tambah Produk Titipan Baru</h3>
         <form id="productForm" onsubmit="saveProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
           <input type="hidden" id="editProductId" />
           <div class="lg:col-span-2">
@@ -239,12 +238,17 @@
               class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
           <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Penitip *</label>
+            <input id="prodConsignor" type="text" required placeholder="Contoh: Bu Ratna"
+              class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+          <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Kategori *</label>
             <input id="prodCategory" type="text" required placeholder="Makanan / Minuman / ATK"
               class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Harga Modal / HPP (Rp)</label>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Harga Titip / Modal (Rp) *</label>
             <input id="prodCost" type="number" min="0" value="0" required
               class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
@@ -254,11 +258,11 @@
               class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Stok Awal *</label>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Stok Titipan *</label>
             <input id="prodStock" type="number" min="0" required placeholder="20"
               class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
-          <div class="sm:col-span-2 lg:col-span-4">
+          <div class="sm:col-span-2 lg:col-span-3">
             <label class="block text-xs font-bold text-slate-600 mb-1">Upload Foto Produk (Opsional)</label>
             <input id="prodImageInput" type="file" accept="image/*" onchange="handleProductImageUpload(event)"
               class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
@@ -278,13 +282,14 @@
       </div>
 
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm overflow-x-auto">
-        <h3 class="font-extrabold text-base text-slate-900 mb-3">Daftar Produk & Manajemen Stok</h3>
+        <h3 class="font-extrabold text-base text-slate-900 mb-3">Daftar Produk Titipan & Manajemen Stok</h3>
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
               <th class="py-3 px-3 font-bold">Produk</th>
+              <th class="py-3 px-3 font-bold">Penitip</th>
               <th class="py-3 px-3 font-bold">Kategori</th>
-              <th class="py-3 px-3 font-bold">HPP</th>
+              <th class="py-3 px-3 font-bold">Harga Titip</th>
               <th class="py-3 px-3 font-bold">Harga Jual</th>
               <th class="py-3 px-3 font-bold">Stok Cepat</th>
               <th class="py-3 px-3 font-bold text-right">Aksi</th>
@@ -295,20 +300,49 @@
       </div>
     </section>
 
-    <!-- TAB 3: PENGELUARAN -->
+    <!-- TAB 3: REKAP PENITIPAN ANGGOTA -->
+    <section id="adminTab-consignment" class="admin-tab-panel hidden bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900">Rekap Barang Laku & Pembayaran Penitip</h3>
+          <p class="text-xs text-slate-500">
+            Pengeluaran kulakan titipan dihitung dari <b>jumlah barang laku terjual × harga titip</b>. Klik <b>Bayar ke Pengeluaran</b> saat menyetorkan uang ke penitip.
+          </p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
+              <th class="py-3 px-3 font-bold">Nama Penitip</th>
+              <th class="py-3 px-3 font-bold">Produk Dititipkan</th>
+              <th class="py-3 px-3 font-bold text-center">Sisa Stok</th>
+              <th class="py-3 px-3 font-bold text-center">Laku Terjual</th>
+              <th class="py-3 px-3 font-bold text-right">Total Tagihan Laku</th>
+              <th class="py-3 px-3 font-bold text-right">Sudah Dibayar</th>
+              <th class="py-3 px-3 font-bold text-right">Sisa Wajib Bayar</th>
+              <th class="py-3 px-3 font-bold text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="consignmentTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: PENGELUARAN -->
     <section id="adminTab-expenses" class="admin-tab-panel hidden space-y-5">
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-        <h3 class="font-extrabold text-base text-slate-900 mb-4">💸 Catat Pengeluaran Operasional / Kulakan</h3>
+        <h3 class="font-extrabold text-base text-slate-900 mb-4">💸 Catat Pengeluaran Operasional / Pembayaran Titipan</h3>
         <form onsubmit="addExpense(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3.5">
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan Pengeluaran *</label>
-            <input id="expDesc" type="text" required placeholder="Contoh: Belanja stok air mineral 2 dus"
+            <input id="expDesc" type="text" required placeholder="Contoh: Pembayaran barang laku titipan Bu Ratna"
               class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Kategori</label>
             <select id="expCategory" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white outline-none">
-              <option value="Kulakan Stok">Kulakan Stok</option>
+              <option value="Pembayaran Titipan">Pembayaran Titipan</option>
               <option value="Operasional">Operasional</option>
               <option value="Perlengkapan">Perlengkapan</option>
               <option value="Lain-lain">Lain-lain</option>
@@ -345,12 +379,12 @@
       </div>
     </section>
 
-    <!-- TAB 4: PEMBUKUAN & LAPORAN -->
+    <!-- TAB 5: PEMBUKUAN & LAPORAN -->
     <section id="adminTab-ledger" class="admin-tab-panel hidden bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="font-extrabold text-base text-slate-900">Buku Kas Umum (Jurnal Pembukuan)</h3>
-          <p class="text-xs text-slate-500">Rekap kronologis pemasukan penjualan & pengeluaran operasional beserta saldo berjalan.</p>
+          <p class="text-xs text-slate-500">Rekap kronologis pemasukan penjualan & pengeluaran operasional/titipan beserta saldo berjalan.</p>
         </div>
         <button onclick="exportAccountingExcel()"
           class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold self-start sm:self-auto">
@@ -375,9 +409,8 @@
       </div>
     </section>
 
-    <!-- TAB 5: PENGATURAN QRIS & AKUN -->
+    <!-- TAB 6: PENGATURAN QRIS & AKUN -->
     <section id="adminTab-settings" class="admin-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-5">
-      <!-- QRIS Setting -->
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
         <h3 class="font-extrabold text-base text-slate-900">📱 Pengaturan Gambar QRIS Statis</h3>
         <p class="text-xs text-slate-500">
@@ -392,7 +425,6 @@
         </div>
       </div>
 
-      <!-- Store & Password Setting -->
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
         <h3 class="font-extrabold text-base text-slate-900">🔐 Identitas Kantin & Akun Admin</h3>
         <form onsubmit="saveStoreSettings(event)" class="space-y-3.5">
@@ -427,7 +459,7 @@
         <h3 class="font-extrabold text-lg text-slate-900">🔐 Login Administrator</h3>
         <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
       </div>
-      <p class="text-xs text-slate-500">Hanya pengurus Kantin Kejujuran SMAS yang dapat mengakses menu stok, QRIS, dan pembukuan.</p>
+      <p class="text-xs text-slate-500">Hanya pengurus Kantin Kejujuran SMAS yang dapat mengakses menu stok, penitipan, QRIS, dan pembukuan.</p>
       <form onsubmit="handleAdminLogin(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Username</label>
@@ -452,7 +484,6 @@
   <!-- ==================== MODAL: QRIS & CAMERA CHECKOUT ==================== -->
   <div id="qrisCheckoutModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden my-auto">
-      <!-- Header Modal -->
       <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-base sm:text-lg">Pembayaran Mandiri QRIS — Kantin Kejujuran SMAS</h3>
@@ -463,9 +494,7 @@
         </button>
       </div>
 
-      <!-- Dual Panel Content -->
       <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Step 1: QRIS Statis -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center justify-between">
           <div class="w-full">
             <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-2">
@@ -484,7 +513,6 @@
           </p>
         </div>
 
-        <!-- Step 2: Kamera Bukti Transfer -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
@@ -501,7 +529,6 @@
             </p>
           </div>
 
-          <!-- Camera Viewport / Fallback -->
           <div class="relative w-full aspect-[4/3] bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center border-2 border-slate-300">
             <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
             <div id="cameraGuideBox" class="pointer-events-none absolute inset-6 border-2 border-dashed border-emerald-400 rounded-xl camera-guide flex items-end justify-center pb-2">
@@ -573,7 +600,6 @@
   </div>
 
   <script>
-    // ==================== DEFAULT QRIS SVG DATA URI ====================
     const DEFAULT_QRIS_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
         <rect width="320" height="320" fill="#ffffff"/>
@@ -600,8 +626,7 @@
       </svg>
     `);
 
-    // ==================== STATE & STORAGE ====================
-    const STORAGE_KEY = 'kantin_kejujuran_smas_v1';
+    const STORAGE_KEY = 'kantin_kejujuran_smas_v2';
 
     const defaultState = {
       settings: {
@@ -611,15 +636,16 @@
         qrisImage: DEFAULT_QRIS_SVG
       },
       products: [
-        { id: 'P001', name: 'Air Mineral 600ml', category: 'Minuman', cost: 2200, price: 3500, stock: 30, image: '' },
-        { id: 'P002', name: 'Teh Botol Kotak', category: 'Minuman', cost: 3000, price: 4500, stock: 24, image: '' },
-        { id: 'P003', name: 'Roti Cokelat Lumer', category: 'Makanan', cost: 3500, price: 5000, stock: 18, image: '' },
-        { id: 'P004', name: 'Onigiri Ayam Pedas', category: 'Makanan', cost: 6000, price: 8500, stock: 15, image: '' },
-        { id: 'P005', name: 'Keripik Kentang Mini', category: 'Snack', cost: 4000, price: 6000, stock: 20, image: '' },
-        { id: 'P006', name: 'Pulpen Gel Hitam 0.5', category: 'Alat Tulis', cost: 2000, price: 3500, stock: 25, image: '' }
+        { id: 'P001', name: 'Air Mineral 600ml', consignor: 'Bu Ratna', category: 'Minuman', cost: 2200, price: 3500, stock: 30, image: '' },
+        { id: 'P002', name: 'Teh Botol Kotak', consignor: 'Bu Ratna', category: 'Minuman', cost: 3000, price: 4500, stock: 24, image: '' },
+        { id: 'P003', name: 'Roti Cokelat Lumer', consignor: 'Pak Bambang', category: 'Makanan', cost: 3500, price: 5000, stock: 18, image: '' },
+        { id: 'P004', name: 'Onigiri Ayam Pedas', consignor: 'Nadia XII IPA 1', category: 'Makanan', cost: 6000, price: 8500, stock: 15, image: '' },
+        { id: 'P005', name: 'Keripik Kentang Mini', consignor: 'Pak Bambang', category: 'Snack', cost: 4000, price: 6000, stock: 20, image: '' },
+        { id: 'P006', name: 'Pulpen Gel Hitam 0.5', consignor: 'Bu Sari', category: 'Alat Tulis', cost: 2000, price: 3500, stock: 25, image: '' }
       ],
       transactions: [],
-      expenses: []
+      expenses: [],
+      consignmentPayments: {} // key: consignorName, value: total paid amount
     };
 
     let appState = loadState();
@@ -637,9 +663,14 @@
         const parsed = JSON.parse(raw);
         return {
           settings: { ...defaultState.settings, ...(parsed.settings || {}) },
-          products: Array.isArray(parsed.products) ? parsed.products : defaultState.products,
+          products: Array.isArray(parsed.products)
+            ? parsed.products.map(p => ({ ...p, consignor: p.consignor || 'Anggota Umum' }))
+            : defaultState.products,
           transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          consignmentPayments: parsed.consignmentPayments && typeof parsed.consignmentPayments === 'object'
+            ? parsed.consignmentPayments
+            : {}
         };
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
@@ -668,7 +699,6 @@
       document.getElementById('adminTitleStore').textContent = `Dashboard ${name}`;
     }
 
-    // ==================== LIVE CLOCK ====================
     setInterval(() => {
       const el = document.getElementById('liveClock');
       if (el) {
@@ -763,7 +793,14 @@
         }
         existing.qty += 1;
       } else {
-        cart.push({ productId: prod.id, name: prod.name, price: prod.price, cost: prod.cost || 0, qty: 1 });
+        cart.push({
+          productId: prod.id,
+          name: prod.name,
+          consignor: prod.consignor || 'Anggota Umum',
+          price: prod.price,
+          cost: prod.cost || 0,
+          qty: 1
+        });
       }
       renderProducts();
       renderCart();
@@ -889,7 +926,6 @@
       const ctx = canvas.getContext('2d');
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-      // Watermark Timestamp & Nominal
       const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
       const stamp = `${appState.settings.storeName} | ${formatDateTime(new Date().toISOString())} | ${formatRupiah(total)}`;
       ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
@@ -916,18 +952,24 @@
       const txId = 'TRX-' + Date.now().toString().slice(-6);
       const nowIso = new Date().toISOString();
 
-      // Deduct stock
-      cart.forEach(item => {
+      const enrichedItems = cart.map(item => {
         const prod = appState.products.find(p => p.id === item.productId);
+        const consignorName = prod ? (prod.consignor || 'Anggota Umum') : (item.consignor || 'Anggota Umum');
+        const costVal = prod ? (prod.cost || 0) : (item.cost || 0);
         if (prod) {
           prod.stock = Math.max(0, prod.stock - item.qty);
         }
+        return {
+          ...item,
+          consignor: consignorName,
+          cost: costVal
+        };
       });
 
       const txRecord = {
         id: txId,
         date: nowIso,
-        items: JSON.parse(JSON.stringify(cart)),
+        items: enrichedItems,
         total,
         totalCost,
         proofImage: proofImageBase64,
@@ -1046,29 +1088,119 @@
         'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white whitespace-nowrap';
     }
 
+    // ==================== CONSIGNMENT CALCULATION ====================
+    function buildConsignmentSummary() {
+      const map = {};
+
+      // Seed with registered products so remaining stock & consignor name are always visible
+      appState.products.forEach(p => {
+        const name = (p.consignor || 'Anggota Umum').trim();
+        if (!map[name]) {
+          map[name] = {
+            consignor: name,
+            productsSet: new Set(),
+            remainingStock: 0,
+            soldQty: 0,
+            soldCostTotal: 0,
+            soldRevenueTotal: 0,
+            paidAmount: Number(appState.consignmentPayments[name] || 0)
+          };
+        }
+        map[name].productsSet.add(p.name);
+        map[name].remainingStock += Number(p.stock || 0);
+      });
+
+      // Aggregate valid sales by consignor
+      appState.transactions.filter(t => t.status !== 'Dibatalkan').forEach(tx => {
+        tx.items.forEach(item => {
+          const prod = appState.products.find(p => p.id === item.productId);
+          const name = (prod ? prod.consignor : item.consignor || 'Anggota Umum').trim();
+          const unitCost = prod ? Number(prod.cost || 0) : Number(item.cost || 0);
+          const unitPrice = Number(item.price || 0);
+          const qty = Number(item.qty || 0);
+
+          if (!map[name]) {
+            map[name] = {
+              consignor: name,
+              productsSet: new Set(),
+              remainingStock: 0,
+              soldQty: 0,
+              soldCostTotal: 0,
+              soldRevenueTotal: 0,
+              paidAmount: Number(appState.consignmentPayments[name] || 0)
+            };
+          }
+          map[name].productsSet.add(item.name);
+          map[name].soldQty += qty;
+          map[name].soldCostTotal += unitCost * qty;
+          map[name].soldRevenueTotal += unitPrice * qty;
+        });
+      });
+
+      return Object.values(map).map(entry => {
+        const unpaid = Math.max(0, entry.soldCostTotal - entry.paidAmount);
+        return {
+          consignor: entry.consignor,
+          productsList: Array.from(entry.productsSet).join(', '),
+          remainingStock: entry.remainingStock,
+          soldQty: entry.soldQty,
+          soldCostTotal: entry.soldCostTotal,
+          soldRevenueTotal: entry.soldRevenueTotal,
+          paidAmount: entry.paidAmount,
+          unpaidAmount: unpaid
+        };
+      }).sort((a, b) => a.consignor.localeCompare(b.consignor, 'id'));
+    }
+
+    function settleConsignmentPayment(consignorName) {
+      const summary = buildConsignmentSummary().find(s => s.consignor === consignorName);
+      if (!summary) return;
+      if (summary.unpaidAmount <= 0) {
+        alert(`Tidak ada sisa pembayaran titipan yang belum dibayar untuk ${consignorName}.`);
+        return;
+      }
+      if (!confirm(`Catat pembayaran titipan sebesar ${formatRupiah(summary.unpaidAmount)} kepada "${consignorName}" ke dalam Pengeluaran & Buku Kas?`)) {
+        return;
+      }
+
+      appState.consignmentPayments[consignorName] = (appState.consignmentPayments[consignorName] || 0) + summary.unpaidAmount;
+      appState.expenses.unshift({
+        id: 'EXP-' + Date.now().toString().slice(-6),
+        date: new Date().toISOString(),
+        category: 'Pembayaran Titipan',
+        description: `Pembayaran barang laku titipan ${consignorName} (${summary.soldQty} unit laku)`,
+        amount: summary.unpaidAmount
+      });
+
+      saveState();
+      refreshAdminDashboard();
+    }
+
     // ==================== ADMIN DASHBOARD & CRUD ====================
     function refreshAdminDashboard() {
       const validTx = appState.transactions.filter(t => t.status !== 'Dibatalkan');
       const totalRevenue = validTx.reduce((s, t) => s + t.total, 0);
       const totalExpense = appState.expenses.reduce((s, e) => s + e.amount, 0);
       const netCash = totalRevenue - totalExpense;
-      const stockValue = appState.products.reduce((s, p) => s + (p.cost || p.price) * p.stock, 0);
-      const stockUnits = appState.products.reduce((s, p) => s + p.stock, 0);
+
+      const consignments = buildConsignmentSummary();
+      const unpaidConsignment = consignments.reduce((s, c) => s + c.unpaidAmount, 0);
+      const totalSoldConsignmentQty = consignments.reduce((s, c) => s + c.soldQty, 0);
 
       document.getElementById('kpiRevenue').textContent = formatRupiah(totalRevenue);
       document.getElementById('kpiTxCount').textContent = `${validTx.length} transaksi valid`;
       document.getElementById('kpiExpense').textContent = formatRupiah(totalExpense);
       document.getElementById('kpiExpCount').textContent = `${appState.expenses.length} catatan pengeluaran`;
       document.getElementById('kpiNetCash').textContent = formatRupiah(netCash);
-      document.getElementById('kpiStockValue').textContent = formatRupiah(stockValue);
-      document.getElementById('kpiStockUnits').textContent = `${stockUnits} unit tersedia`;
+      document.getElementById('kpiUnpaidConsignment').textContent = formatRupiah(unpaidConsignment);
+      document.getElementById('kpiConsignmentUnits').textContent = `${totalSoldConsignmentQty} unit laku tercatat`;
 
       renderAuditTable();
       renderAdminProducts();
+      renderConsignmentTable(consignments);
       renderExpensesTable();
       renderLedgerTable();
 
-      // Load Settings Form
       document.getElementById('adminQrisPreview').src = appState.settings.qrisImage || DEFAULT_QRIS_SVG;
       document.getElementById('settingStoreName').value = appState.settings.storeName;
       document.getElementById('settingAdminUser').value = appState.settings.adminUser;
@@ -1155,6 +1287,7 @@
       e.preventDefault();
       const id = document.getElementById('editProductId').value;
       const name = document.getElementById('prodName').value.trim();
+      const consignor = document.getElementById('prodConsignor').value.trim();
       const category = document.getElementById('prodCategory').value.trim();
       const cost = Number(document.getElementById('prodCost').value || 0);
       const price = Number(document.getElementById('prodPrice').value || 0);
@@ -1166,14 +1299,14 @@
         if (idx !== -1) {
           appState.products[idx] = {
             ...appState.products[idx],
-            name, category, cost, price, stock,
+            name, consignor, category, cost, price, stock,
             image: image || appState.products[idx].image
           };
         }
       } else {
         appState.products.push({
           id: 'P' + Date.now().toString().slice(-5),
-          name, category, cost, price, stock, image
+          name, consignor, category, cost, price, stock, image
         });
       }
 
@@ -1188,6 +1321,7 @@
       document.getElementById('productFormTitle').textContent = `✏️ Edit Produk: ${p.name}`;
       document.getElementById('editProductId').value = p.id;
       document.getElementById('prodName').value = p.name;
+      document.getElementById('prodConsignor').value = p.consignor || '';
       document.getElementById('prodCategory').value = p.category;
       document.getElementById('prodCost').value = p.cost || 0;
       document.getElementById('prodPrice').value = p.price;
@@ -1197,7 +1331,7 @@
     }
 
     function resetProductForm() {
-      document.getElementById('productFormTitle').textContent = '➕ Tambah Produk Baru';
+      document.getElementById('productFormTitle').textContent = '➕ Tambah Produk Titipan Baru';
       document.getElementById('productForm').reset();
       document.getElementById('editProductId').value = '';
       document.getElementById('prodImageBase64').value = '';
@@ -1231,6 +1365,7 @@
               <div class="text-[11px] text-slate-400">${p.id}</div>
             </div>
           </td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">${p.consignor || 'Anggota Umum'}</span></td>
           <td class="py-3 px-3 text-slate-600">${p.category}</td>
           <td class="py-3 px-3 text-slate-500">${formatRupiah(p.cost || 0)}</td>
           <td class="py-3 px-3 font-bold text-emerald-700">${formatRupiah(p.price)}</td>
@@ -1247,6 +1382,39 @@
           </td>
         </tr>
       `).join('');
+    }
+
+    function renderConsignmentTable(consignments) {
+      const tbody = document.getElementById('consignmentTableBody');
+      if (!consignments || consignments.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada data penitipan anggota.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = consignments.map(c => {
+        const safeName = c.consignor.replace(/'/g, "\\'");
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-3 font-bold text-slate-900">${c.consignor}</td>
+            <td class="py-3 px-3 text-slate-600 max-w-xs">${c.productsList || '-'}</td>
+            <td class="py-3 px-3 text-center font-semibold text-slate-700">${c.remainingStock}</td>
+            <td class="py-3 px-3 text-center font-extrabold text-emerald-700">${c.soldQty}</td>
+            <td class="py-3 px-3 text-right font-bold text-slate-800">${formatRupiah(c.soldCostTotal)}</td>
+            <td class="py-3 px-3 text-right text-slate-500">${formatRupiah(c.paidAmount)}</td>
+            <td class="py-3 px-3 text-right font-extrabold ${c.unpaidAmount > 0 ? 'text-amber-600' : 'text-emerald-600'}">
+              ${formatRupiah(c.unpaidAmount)}
+            </td>
+            <td class="py-3 px-3 text-right">
+              ${c.unpaidAmount > 0
+                ? `<button onclick="settleConsignmentPayment('${safeName}')"
+                    class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                    Bayar ke Pengeluaran
+                  </button>`
+                : `<span class="text-xs font-semibold text-emerald-600">Lunas</span>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     // ==================== EXPENSES & LEDGER ====================
@@ -1311,7 +1479,7 @@
         entries.push({
           date: exp.date,
           ref: exp.id,
-          type: 'Pengeluaran',
+          type: exp.category || 'Pengeluaran',
           description: `[${exp.category}] ${exp.description}`,
           debit: 0,
           credit: exp.amount
@@ -1387,9 +1555,9 @@
       const totalExpense = appState.expenses.reduce((s, e) => s + e.amount, 0);
       const netProfit = grossProfit - totalExpense;
       const cashBalance = totalRevenue - totalExpense;
-      const stockAssetValue = appState.products.reduce((s, p) => s + (p.cost || p.price) * p.stock, 0);
+      const consignments = buildConsignmentSummary();
+      const unpaidConsignmentTotal = consignments.reduce((s, c) => s + c.unpaidAmount, 0);
 
-      // Helper: Auto-fit column widths & format currency
       function applySheetFormatting(ws, currencyCols = []) {
         const range = XLSX.utils.decode_range(ws['!ref'] || 'A1');
         const colWidths = [];
@@ -1412,24 +1580,38 @@
 
       // SHEET 1: Ringkasan Keuangan
       const summaryData = [
-        ['LAPORAN PEMBUKUAN & KEUANGAN'],
+        ['LAPORAN PEMBUKUAN & KEUANGAN KONSINYASI'],
         ['Nama Unit Usaha', storeName],
         ['Waktu Cetak Laporan', printedAt],
         [],
         ['POS KEUANGAN', 'NOMINAL (Rp)', 'KETERANGAN'],
         ['Total Pemasukan Penjualan (Omzet)', totalRevenue, `${validTx.length} transaksi valid`],
-        ['Total Harga Pokok Penjualan (HPP)', totalCogs, 'Estimasi modal barang terjual'],
-        ['Laba Kotor Penjualan', grossProfit, 'Omzet dikurangi HPP'],
-        ['Total Pengeluaran Operasional', totalExpense, `${appState.expenses.length} catatan pengeluaran`],
-        ['Laba Bersih Operasional', netProfit, 'Laba kotor dikurangi pengeluaran'],
+        ['Nilai Barang Laku (Harga Titip)', totalCogs, 'Akumulasi barang titipan laku × harga titip'],
+        ['Selisih / Margin Kotor Penjualan', grossProfit, 'Omzet dikurangi nilai barang titipan laku'],
+        ['Total Pengeluaran Tercatat', totalExpense, `${appState.expenses.length} catatan pengeluaran`],
         ['Saldo Kas Bersih', cashBalance, 'Total pemasukan kas dikurangi pengeluaran kas'],
-        ['Nilai Aset Persediaan Stok', stockAssetValue, 'Total nilai modal stok barang tersisa']
+        ['Sisa Kewajiban Bayar Penitip', unpaidConsignmentTotal, 'Barang laku yang belum dibayarkan ke penitip']
       ];
       const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
       applySheetFormatting(wsSummary, [1]);
       XLSX.utils.book_append_sheet(wb, wsSummary, 'Ringkasan Keuangan');
 
-      // SHEET 2: Buku Kas Umum
+      // SHEET 2: Rekap Penitipan
+      const consignmentSheetData = [
+        ['REKAP PENITIPAN ANGGOTA & BARANG LAKU — ' + storeName.toUpperCase()],
+        ['Dicetak pada: ' + printedAt],
+        [],
+        ['No', 'Nama Penitip', 'Produk Dititipkan', 'Sisa Stok', 'Laku Terjual', 'Total Tagihan Laku (Rp)', 'Sudah Dibayar (Rp)', 'Sisa Wajib Bayar (Rp)'],
+        ...consignments.map((c, idx) => [
+          idx + 1, c.consignor, c.productsList, c.remainingStock, c.soldQty, c.soldCostTotal, c.paidAmount, c.unpaidAmount
+        ]),
+        ['', '', 'TOTAL', consignments.reduce((s, c) => s + c.remainingStock, 0), consignments.reduce((s, c) => s + c.soldQty, 0), consignments.reduce((s, c) => s + c.soldCostTotal, 0), consignments.reduce((s, c) => s + c.paidAmount, 0), unpaidConsignmentTotal]
+      ];
+      const wsConsignment = XLSX.utils.aoa_to_sheet(consignmentSheetData);
+      applySheetFormatting(wsConsignment, [5, 6, 7]);
+      XLSX.utils.book_append_sheet(wb, wsConsignment, 'Rekap Penitipan');
+
+      // SHEET 3: Buku Kas Umum
       const ledgerRows = buildCombinedLedger();
       const ledgerSheetData = [
         ['BUKU KAS UMUM — ' + storeName.toUpperCase()],
@@ -1445,12 +1627,12 @@
       applySheetFormatting(wsLedger, [5, 6, 7]);
       XLSX.utils.book_append_sheet(wb, wsLedger, 'Buku Kas Umum');
 
-      // SHEET 3: Detail Penjualan
+      // SHEET 4: Detail Penjualan
       const salesSheetData = [
         ['LAPORAN DETAIL PENJUALAN — ' + storeName.toUpperCase()],
         ['Dicetak pada: ' + printedAt],
         [],
-        ['No', 'Kode Transaksi', 'Tanggal & Waktu', 'Rincian Produk', 'Total Qty', 'Omzet (Rp)', 'Estimasi HPP (Rp)', 'Laba Kotor (Rp)', 'Bukti Foto', 'Status'],
+        ['No', 'Kode Transaksi', 'Tanggal & Waktu', 'Rincian Produk & Penitip', 'Total Qty', 'Omzet (Rp)', 'Nilai Titipan Laku (Rp)', 'Margin (Rp)', 'Bukti Foto', 'Status'],
         ...appState.transactions.map((tx, idx) => {
           const qty = tx.items.reduce((s, i) => s + i.qty, 0);
           const cogs = tx.totalCost || 0;
@@ -1458,7 +1640,7 @@
             idx + 1,
             tx.id,
             formatDateTime(tx.date),
-            tx.items.map(i => `${i.name} (${i.qty}x)`).join(', '),
+            tx.items.map(i => `${i.name} (${i.qty}x - ${i.consignor || 'Anggota'})`).join(', '),
             qty,
             tx.total,
             cogs,
@@ -1473,7 +1655,7 @@
       applySheetFormatting(wsSales, [5, 6, 7]);
       XLSX.utils.book_append_sheet(wb, wsSales, 'Detail Penjualan');
 
-      // SHEET 4: Laporan Pengeluaran
+      // SHEET 5: Laporan Pengeluaran
       const expenseSheetData = [
         ['LAPORAN PENGELUARAN — ' + storeName.toUpperCase()],
         ['Dicetak pada: ' + printedAt],
@@ -1488,23 +1670,21 @@
       applySheetFormatting(wsExpenses, [5]);
       XLSX.utils.book_append_sheet(wb, wsExpenses, 'Laporan Pengeluaran');
 
-      // SHEET 5: Laporan Stok Barang
+      // SHEET 6: Laporan Stok Barang
       const stockSheetData = [
-        ['LAPORAN PERSEDIAAN STOK BARANG — ' + storeName.toUpperCase()],
+        ['LAPORAN PERSEDIAAN STOK TITIPAN — ' + storeName.toUpperCase()],
         ['Dicetak pada: ' + printedAt],
         [],
-        ['No', 'Kode Produk', 'Nama Produk', 'Kategori', 'Harga Modal / HPP (Rp)', 'Harga Jual (Rp)', 'Margin / Unit (Rp)', 'Sisa Stok', 'Nilai Aset Stok (Rp)', 'Status Stok'],
+        ['No', 'Kode Produk', 'Nama Produk', 'Nama Penitip', 'Kategori', 'Harga Titip (Rp)', 'Harga Jual (Rp)', 'Margin / Unit (Rp)', 'Sisa Stok', 'Status Stok'],
         ...appState.products.map((p, idx) => {
           const cost = p.cost || 0;
           const margin = p.price - cost;
-          const asset = (cost || p.price) * p.stock;
           const status = p.stock === 0 ? 'Habis' : (p.stock <= 5 ? 'Menipis' : 'Aman');
-          return [idx + 1, p.id, p.name, p.category, cost, p.price, margin, p.stock, asset, status];
-        }),
-        ['', '', '', 'TOTAL ASET STOK', '', '', '', appState.products.reduce((s, p) => s + p.stock, 0), stockAssetValue, '']
+          return [idx + 1, p.id, p.name, p.consignor || 'Anggota Umum', p.category, cost, p.price, margin, p.stock, status];
+        })
       ];
       const wsStock = XLSX.utils.aoa_to_sheet(stockSheetData);
-      applySheetFormatting(wsStock, [4, 5, 6, 8]);
+      applySheetFormatting(wsStock, [5, 6, 7]);
       XLSX.utils.book_append_sheet(wb, wsStock, 'Laporan Stok Barang');
 
       const dateSlug = new Date().toISOString().slice(0, 10);
